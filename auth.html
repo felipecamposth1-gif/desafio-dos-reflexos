@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Criar conta' if page == 'register' else 'Entrar' }} · Desafio dos Reflexos{% endblock %}
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-card">
+    <p class="eyebrow">{{ 'PRIMEIRO ACESSO' if page == 'register' else 'BEM-VINDO DE VOLTA' }}</p>
+    <h1>{{ 'Criar conta' if page == 'register' else 'Entrar no jogo' }}</h1>
+    <p class="muted">{{ 'Cadastre seus dados para participar dos rankings da sua turma.' if page == 'register' else 'Entre com seu usuário e senha para continuar.' }}</p>
+    <form method="post" class="form">
+      {% if page == 'register' %}
+      <label>Seu nome<input name="nome" maxlength="50" required placeholder="Como quer aparecer no ranking"></label>
+      {% endif %}
+      <label>Usuário<input name="usuario" minlength="3" maxlength="24" required autocomplete="username" placeholder="Ex.: aluno_123"></label>
+      <label>Senha<input name="senha" type="password" minlength="8" required autocomplete="{{ 'new-password' if page == 'register' else 'current-password' }}" placeholder="Mínimo de 8 caracteres"></label>
+      {% if page == 'register' %}
+      <div class="form-grid">
+        <label>Turno<select name="turno" required><option value="">Selecione</option>{% for t in turnos %}<option>{{ t }}</option>{% endfor %}</select></label>
+        <label>Série<select name="serie" required><option value="">Selecione</option>{% for s in series %}<option>{{ s }}</option>{% endfor %}</select></label>
+      </div>
+      {% endif %}
+      <button class="btn primary full" type="submit">{{ 'Criar minha conta' if page == 'register' else 'Entrar' }}</button>
+    </form>
+    <p class="auth-switch">{% if page == 'register' %}Já tem conta? <a href="{{ url_for('login') }}">Entrar</a>{% else %}Ainda não tem conta? <a href="{{ url_for('register') }}">Cadastre-se</a>{% endif %}</p>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">TESTE SUA VELOCIDADE E MEMÓRIA</p>
+    <h1>Seu cérebro está<br><span class="cyan">pronto para o desafio?</span></h1>
+    <p class="muted">Dois jogos, níveis crescentes e rankings entre as turmas. Entre para jogar e veja sua posição.</p>
+    <div class="hero-actions"><a class="btn primary" href="{{ url_for('register') }}">Criar minha conta</a><a class="btn secondary" href="{{ url_for('login') }}">Já tenho cadastro</a></div>
+  </div>
+  <div class="hero-cards">
+    <div class="mini-card"><span>⚡</span><b>Teste de reflexo</b><small>Seja o mais rápido quando o sinal aparecer.</small></div>
+    <div class="mini-card"><span>🧠</span><b>Memória de cores</b><small>Memorize e repita sequências cada vez maiores.</small></div>
+    <div class="mini-card ranking-card"><span>🏆</span><b>Rankings por turma</b><small>Manhã ou tarde · 6º, 7º, 8º e 9º ano.</small></div>
+  </div>
+</main>
+{% endblock %}

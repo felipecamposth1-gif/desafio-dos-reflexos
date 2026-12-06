@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Jogar · Desafio dos Reflexos{% endblock %}
+{% block content %}
+<main class="dashboard">
+  <div class="welcome"><div><p class="eyebrow">ÁREA DO JOGADOR</p><h1>Vamos jogar, {{ logged_student.nome }}!</h1><p class="muted">Sua turma: {{ logged_student.serie }} · {{ logged_student.turno }}</p></div><div class="welcome-icon">🎮</div></div>
+
+  <div class="mode-tabs"><button class="mode-tab selected" data-mode="reflex">⚡ Teste de reflexo</button><button class="mode-tab" data-mode="memory">🧠 Memória de cores</button></div>
+
+  <section id="reflex-game" class="game-card">
+    <div class="card-head"><div><p class="eyebrow">MODO 01</p><h2>Teste de reflexo</h2></div><span class="tag">Velocidade</span></div>
+    <p class="muted">Clique em iniciar e aguarde. Quando a área ficar verde e aparecer “JÁ!”, clique nela ou aperte a barra de espaço.</p>
+    <button id="reaction-zone" class="reaction-zone waiting"><span class="reaction-emoji">⌛</span><strong id="reaction-title">Preparado?</strong><small id="reaction-sub">Espere o sinal. Não clique antes!</small></button>
+    <div class="game-actions"><button id="start-reflex" class="btn primary">Iniciar teste</button><div class="result"><small>Seu tempo</small><b id="reaction-result">—</b></div></div>
+    <p id="reflex-message" class="status" aria-live="polite"></p>
+  </section>
+
+  <section id="memory-game" class="game-card hidden">
+    <div class="card-head"><div><p class="eyebrow">MODO 02</p><h2>Memória de cores</h2></div><span class="tag blue-tag">Memória</span></div>
+    <p class="muted">Observe a sequência de luzes e repita na mesma ordem. Cada nível adiciona uma cor.</p>
+    <div class="stats"><div><small>Nível atual</small><b id="level">0</b></div><div><small>Maior nível</small><b id="best-level">0</b></div><div><small>Cores na sequência</small><b id="sequence-count">0</b></div></div>
+    <div class="color-board">
+      <button class="pad red" data-color="0" aria-label="Vermelho"></button><button class="pad blue" data-color="1" aria-label="Azul"></button>
+      <button class="pad green" data-color="2" aria-label="Verde"></button><button class="pad yellow" data-color="3" aria-label="Amarelo"></button>
+    </div>
+    <div class="game-actions"><button id="start-memory" class="btn primary">Começar jogo</button><p id="memory-message" class="status">Pronto para testar sua memória?</p></div>
+  </section>
+
+  <section class="ranking-card">
+    <div class="card-head"><div><p class="eyebrow">PLACAR DA ESCOLA</p><h2>🏆 Ranking</h2></div><button id="refresh-ranking" class="btn secondary small">Atualizar ↻</button></div>
+    <p class="muted">Escolha o jogo, turno e série para comparar os resultados.</p>
+    <div class="filters">
+      <label>Ranking<select id="rank-mode"><option value="reflex">Mais rápidos</option><option value="memory">Maior nível</option></select></label>
+      <label>Turno<select id="rank-turno">{% for t in turnos %}<option>{{ t }}</option>{% endfor %}</select></label>
+      <label>Série<select id="rank-serie">{% for s in series %}<option>{{ s }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="rank-header"><span>Posição / jogador</span><span id="rank-score-heading">Tempo</span></div>
+    <ol id="ranking-list" class="ranking-list"><li class="rank-empty">Carregando ranking...</li></ol>
+    <p class="tiny">O ranking mostra o melhor resultado de cada conta dentro do turno e da série selecionados.</p>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='game.js') }}"></script>{% endblock %}

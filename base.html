@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Desafio dos Reflexos{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="site-wrap">
+    <header class="header">
+      <a class="brand" href="{{ url_for('index') }}"><span class="logo">⚡</span><span>DESAFIO<span class="cyan">DOS REFLEXOS</span></span></a>
+      {% if logged_student %}
+      <div class="user-area">
+        <span class="user-chip">{{ logged_student.nome }} · {{ logged_student.serie }} · {{ logged_student.turno }}</span>
+        <form method="post" action="{{ url_for('logout') }}"><button class="link-button">Sair</button></form>
+      </div>
+      {% endif %}
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-area">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>Desafio dos Reflexos · Projeto escolar</footer>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
